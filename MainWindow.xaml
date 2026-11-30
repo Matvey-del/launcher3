@@ -1,0 +1,294 @@
+<Window x:Class="DoomsLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dooms Launcher" Width="1180" Height="760" MinWidth="980" MinHeight="650"
+        WindowStyle="None" ResizeMode="CanResizeWithGrip" AllowsTransparency="True"
+        Background="Transparent" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" Foreground="{StaticResource TextPrimary}"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="PageRoot" TargetType="Grid">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform"><Setter.Value><TranslateTransform Y="0" /></Setter.Value></Setter>
+        </Style>
+        <Style x:Key="ListBoxGlass" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0,0,0,8" />
+                        <Setter Property="Background" Value="Transparent" />
+                        <Setter Property="BorderThickness" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <Border x:Name="ItemBorder" Background="#16FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="12" Padding="13">
+                                        <ContentPresenter />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#30FFFFFF" />
+                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#55FFFFFF" />
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBorder" Property="Background" Value="#36FFFFFF" />
+                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#A0FFFFFF" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="22" Background="#F108090D" BorderBrush="#35FFFFFF" BorderThickness="1" SnapsToDevicePixels="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="30" ShadowDepth="0" Opacity="0.55" Color="#000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="58" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <!-- Title bar -->
+            <Grid Grid.Row="0" Background="#10000000" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="24,0,0,0">
+                    <Border Width="25" Height="25" CornerRadius="8" Background="#E9FFFFFF" Margin="0,0,11,0">
+                        <TextBlock Text="D" Foreground="#101014" FontWeight="Black" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="DOOMS" FontWeight="Black" FontSize="15" VerticalAlignment="Center" />
+                    <TextBlock Text="  LAUNCHER" Foreground="#8C8C95" FontWeight="Bold" FontSize="11" VerticalAlignment="Center" />
+                    <Border Background="#20FFFFFF" CornerRadius="6" Padding="7,3" Margin="12,0,0,0">
+                        <TextBlock Text="BETA 0.1" FontSize="9" FontWeight="Bold" Foreground="#BABAC1" />
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,13,0">
+                    <Button x:Name="AccountButton" Content="Войти в Microsoft" Style="{StaticResource GhostButton}" Padding="13,8" Margin="0,0,14,0" Click="AccountButton_Click" />
+                    <Button Content="—" Width="34" Height="30" Padding="0" Style="{StaticResource GhostButton}" Click="Minimize_Click" />
+                    <Button Content="×" Width="34" Height="30" Padding="0" Margin="6,0,0,0" Style="{StaticResource GhostButton}" Click="Close_Click" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Main area -->
+            <Grid Grid.Row="1" Margin="14,0,14,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar -->
+                <Border Grid.Column="0" Background="#1DFFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1" CornerRadius="17" Padding="12" Margin="0,0,13,0">
+                    <DockPanel LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="НАВИГАЦИЯ" Foreground="#72727C" FontSize="9" FontWeight="Black" Margin="8,8,0,15" />
+                            <Button Content="⌂   Главная" Style="{StaticResource NavButton}" Click="HomeNav_Click" />
+                            <Button Content="▣   Профили" Style="{StaticResource NavButton}" Click="ProfilesNav_Click" />
+                            <Button Content="⚙   Настройки" Style="{StaticResource NavButton}" Click="SettingsNav_Click" />
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="8,0,8,7">
+                            <Border Height="1" Background="#22FFFFFF" Margin="0,0,0,14" />
+                            <TextBlock Text="DOOMS ENGINE" FontSize="9" FontWeight="Black" Foreground="#777780" />
+                            <TextBlock Text="Glass UI · Fabric" FontSize="10" Foreground="#AAAAAF" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Content pages -->
+                <Grid Grid.Column="1">
+                    <!-- HOME PAGE -->
+                    <Grid x:Name="HomePage" Style="{StaticResource PageRoot}" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="12,8,0,22">
+                            <TextBlock Text="ТВОЯ ИГРА. ТВОИ ПРАВИЛА." FontSize="10" FontWeight="Black" Foreground="#85858E" />
+                            <TextBlock Text="Добро пожаловать." FontSize="31" FontWeight="Bold" Margin="0,7,0,3" />
+                            <TextBlock Text="Выбери профиль и запускай Minecraft без лишних окон." Style="{StaticResource MutedText}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.42*" />
+                                <ColumnDefinition Width="0.95*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,12,0">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Background="#24FFFFFF" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="9" Padding="9,5">
+                                            <TextBlock Text="SELECTED INSTANCE" Foreground="#F5F5F7" FontWeight="Black" FontSize="9" />
+                                        </Border>
+                                        <TextBlock x:Name="HomeStatusText" Text="● ГОТОВ К ЗАПУСКУ" Foreground="#A7A7AE" FontSize="9" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,14,0,14">
+                                        <Border Width="72" Height="72" CornerRadius="20" Background="#20FFFFFF" BorderBrush="#32FFFFFF" BorderThickness="1" HorizontalAlignment="Left">
+                                            <TextBlock Text="F" FontSize="45" FontWeight="Black" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock x:Name="SelectedProfileName" Text="Профиль не выбран" FontSize="27" FontWeight="Bold" Margin="0,22,0,4" />
+                                        <TextBlock x:Name="SelectedProfileDetails" Text="Создай профиль Fabric, чтобы начать." Foreground="#A0A0A8" FontSize="12" />
+                                    </StackPanel>
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="ЗАПУСК" Foreground="#777780" FontSize="9" FontWeight="Black" />
+                                            <TextBlock x:Name="LaunchInfoText" Text="Minecraft · Fabric" Foreground="#C6C6CC" FontSize="11" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" x:Name="LaunchButton" Content="▶   ИГРАТЬ" Style="{StaticResource ActionButton}" Padding="24,14" Click="LaunchButton_Click" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions><RowDefinition Height="1.15*"/><RowDefinition Height="0.85*"/></Grid.RowDefinitions>
+                                <Border Grid.Row="0" Style="{StaticResource GlassCard}" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="БЫСТРЫЙ ДОСТУП" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock Text="Профили" FontSize="21" FontWeight="Bold" Margin="0,10,0,5" />
+                                        <TextBlock Text="Создавай отдельные сборки с собственными версиями игры и Java." Foreground="#9C9CA4" FontSize="11" TextWrapping="Wrap" />
+                                        <Button Content="Открыть профили  →" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Margin="0,19,0,0" Click="ProfilesNav_Click" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Row="1" Style="{StaticResource GlassCard}">
+                                    <StackPanel>
+                                        <TextBlock Text="СИСТЕМА" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock x:Name="JavaStatusText" Text="Java не проверена" FontSize="15" FontWeight="Bold" Margin="0,10,0,4" />
+                                        <TextBlock Text="Настрой Java и объём памяти в параметрах." Foreground="#9C9CA4" FontSize="11" TextWrapping="Wrap" />
+                                        <Button Content="Настроить  →" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="SettingsNav_Click" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <!-- PROFILES PAGE -->
+                    <Grid x:Name="ProfilesPage" Style="{StaticResource PageRoot}" Visibility="Collapsed">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Margin="12,8,0,20">
+                            <TextBlock Text="INSTANCES" FontSize="10" FontWeight="Black" Foreground="#85858E" />
+                            <TextBlock Text="Профили игры" Style="{StaticResource SectionTitle}" Margin="0,7,0,3" />
+                            <TextBlock Text="Каждый профиль хранит свою установку Minecraft и Fabric." Style="{StaticResource MutedText}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="0.95*"/><ColumnDefinition Width="1.05*"/></Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,12,0">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Top">
+                                        <TextBlock Text="СОХРАНЁННЫЕ ПРОФИЛИ" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock Text="Твои сборки" FontSize="19" FontWeight="Bold" Margin="0,8,0,13" />
+                                    </StackPanel>
+                                    <ListBox x:Name="ProfilesList" Style="{StaticResource ListBoxGlass}" SelectionChanged="ProfilesList_SelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="13" />
+                                                    <TextBlock Foreground="#9B9BA3" FontSize="10" Margin="0,4,0,0"><Run Text="Minecraft "/><Run Text="{Binding MinecraftVersion}"/></TextBlock>
+                                                    <TextBlock Foreground="#777780" FontSize="9" Margin="0,3,0,0"><Run Text="Fabric "/><Run Text="{Binding LoaderVersion}"/></TextBlock>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,12,0,0">
+                                        <Button Content="Удалить профиль" Style="{StaticResource GhostButton}" Click="DeleteProfile_Click" />
+                                        <Button Content="Запустить" Style="{StaticResource ActionButton}" Margin="8,0,0,0" Click="LaunchButton_Click" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource GlassCard}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="НОВАЯ УСТАНОВКА" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock Text="Создать профиль" FontSize="19" FontWeight="Bold" Margin="0,8,0,17" />
+                                        <TextBlock Text="Название профиля" Style="{StaticResource FieldLabel}" />
+                                        <TextBox x:Name="ProfileNameBox" Style="{StaticResource GlassTextBox}" Text="Мой Fabric" />
+                                        <TextBlock Text="Версия Minecraft" Style="{StaticResource FieldLabel}" Margin="0,15,0,7" />
+                                        <ComboBox x:Name="MinecraftVersionCombo" Style="{StaticResource GlassComboBox}" DisplayMemberPath="Version" SelectionChanged="MinecraftVersionCombo_SelectionChanged" />
+                                        <TextBlock Text="Версия Fabric Loader" Style="{StaticResource FieldLabel}" Margin="0,15,0,7" />
+                                        <ComboBox x:Name="LoaderVersionCombo" Style="{StaticResource GlassComboBox}" DisplayMemberPath="Loader.Version" />
+                                        <TextBlock Text="Папка игры будет создана автоматически в AppData / DoomsLauncher / instances." Foreground="#85858E" FontSize="10" TextWrapping="Wrap" Margin="0,14,0,0" />
+                                        <Button x:Name="CreateProfileButton" Content="УСТАНОВИТЬ FABRIC" Style="{StaticResource ActionButton}" HorizontalAlignment="Stretch" Margin="0,20,0,0" Click="CreateProfile_Click" />
+                                        <ProgressBar x:Name="InstallProgress" Height="4" Margin="0,13,0,0" IsIndeterminate="True" Visibility="Collapsed" Background="#22FFFFFF" Foreground="#E5E5E8" BorderThickness="0" />
+                                        <TextBlock x:Name="InstallStatusText" Text="Выбери версию Minecraft и Fabric Loader." Foreground="#96969E" FontSize="10" TextWrapping="Wrap" Margin="0,9,0,0" />
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </Grid>
+
+                    <!-- SETTINGS PAGE -->
+                    <Grid x:Name="SettingsPage" Style="{StaticResource PageRoot}" Visibility="Collapsed">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <StackPanel Margin="12,8,0,20">
+                            <TextBlock Text="PREFERENCES" FontSize="10" FontWeight="Black" Foreground="#85858E" />
+                            <TextBlock Text="Настройки" Style="{StaticResource SectionTitle}" Margin="0,7,0,3" />
+                            <TextBlock Text="Укажи Java, которую лаунчер будет использовать при запуске игры." Style="{StaticResource MutedText}" />
+                        </StackPanel>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="0.85*"/></Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Style="{StaticResource GlassCard}" Margin="0,0,12,0">
+                                <StackPanel>
+                                    <TextBlock Text="JAVA RUNTIME" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                    <TextBlock Text="Путь к Java" FontSize="19" FontWeight="Bold" Margin="0,8,0,17" />
+                                    <TextBlock Text="Исполняемый файл java.exe" Style="{StaticResource FieldLabel}" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <TextBox x:Name="JavaPathBox" Style="{StaticResource GlassTextBox}" />
+                                        <Button Grid.Column="1" Content="Обзор" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="BrowseJava_Click" />
+                                        <Button Grid.Column="2" Content="Проверить" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Click="CheckJava_Click" />
+                                    </Grid>
+                                    <TextBlock x:Name="JavaCheckText" Text="Если оставить поле пустым, будет использована Java из PATH." Foreground="#92929A" FontSize="10" TextWrapping="Wrap" Margin="0,10,0,0" />
+                                    <Border Height="1" Background="#22FFFFFF" Margin="0,22,0,18" />
+                                    <TextBlock Text="ОПЕРАТИВНАЯ ПАМЯТЬ" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                    <TextBlock Text="Выделение RAM" FontSize="17" FontWeight="Bold" Margin="0,8,0,4" />
+                                    <TextBlock x:Name="RamValueText" Text="4096 МБ" Foreground="#D0D0D5" FontSize="13" FontWeight="Bold" />
+                                    <Slider x:Name="RamSlider" Minimum="1024" Maximum="16384" Value="4096" TickFrequency="512" IsSnapToTickEnabled="True" Margin="0,9,0,0" ValueChanged="RamSlider_ValueChanged" />
+                                    <TextBlock Text="Не выделяй игре всю доступную память — Windows тоже нужна RAM." Foreground="#92929A" FontSize="10" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                    <Button Content="СОХРАНИТЬ НАСТРОЙКИ" Style="{StaticResource ActionButton}" HorizontalAlignment="Left" Margin="0,24,0,0" Click="SaveSettings_Click" />
+                                </StackPanel>
+                            </Border>
+                            <StackPanel Grid.Column="1">
+                                <Border Style="{StaticResource GlassCard}" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="GAME STORAGE" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock Text="Папка лаунчера" FontSize="18" FontWeight="Bold" Margin="0,8,0,5" />
+                                        <TextBlock x:Name="DataDirectoryText" Foreground="#A1A1A9" FontSize="11" TextWrapping="Wrap" />
+                                        <Button Content="Открыть папку" Style="{StaticResource GhostButton}" HorizontalAlignment="Left" Margin="0,15,0,0" Click="OpenDataDirectory_Click" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource GlassCard}">
+                                    <StackPanel>
+                                        <TextBlock Text="COMPATIBILITY" Foreground="#8E8E97" FontSize="9" FontWeight="Black" />
+                                        <TextBlock Text="Windows 7" FontSize="18" FontWeight="Bold" Margin="0,8,0,5" />
+                                        <TextBlock Text="Интерфейс рассчитан на Windows 7 SP1 и .NET Framework 4.8. Совместимость конкретной версии Minecraft зависит от Java, драйвера видеокарты и требований самой игры." Foreground="#A1A1A9" FontSize="11" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Footer -->
+            <Grid Grid.Row="2" Margin="22,0,20,0">
+                <TextBlock Text="DOOMS LAUNCHER  /  FABRIC EDITION" FontSize="9" FontWeight="Bold" Foreground="#686872" VerticalAlignment="Center" />
+                <TextBlock x:Name="FooterStatusText" Text="Готово" FontSize="9" Foreground="#85858E" VerticalAlignment="Center" HorizontalAlignment="Right" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
